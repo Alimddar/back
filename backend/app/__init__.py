@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+from flasgger import Swagger
 
 from config import Config
 
@@ -24,6 +25,7 @@ from .routes.health import health_bp
 from .routes.reports import reports_bp
 from .routes.student import student_bp
 from .seed import register_seed_commands
+from .swagger import SWAGGER_CONFIG, build_swagger_template
 
 
 def create_app(config_class=Config):
@@ -41,6 +43,7 @@ def create_app(config_class=Config):
     app.register_blueprint(admin_bp)
     app.register_blueprint(reports_bp)
     register_seed_commands(app)
+    Swagger(app, config=SWAGGER_CONFIG, template=build_swagger_template(app))
 
     @jwt.unauthorized_loader
     def unauthorized_callback(_err):

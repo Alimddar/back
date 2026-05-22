@@ -1,7 +1,11 @@
 import uuid
+from pathlib import Path
+import sys
 
 import pytest
 from werkzeug.security import generate_password_hash
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import create_app
 from app.extensions import db
